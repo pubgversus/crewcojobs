@@ -1,3 +1,4 @@
 research/
 .claude/
 *.zip
+.secrets/

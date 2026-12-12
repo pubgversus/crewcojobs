@@ -221,3 +221,23 @@ applyLang();
   nav.addEventListener('click', e => { if (e.target.tagName === 'A') set(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
 })();
+
+/* ---------- Layered photo hero: parallax on scroll + mouse ---------- */
+(() => {
+  const hero = $('.hero-photo'); if (!hero) return;
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches; if (reduceMotion) return;
+  const layers = [...hero.querySelectorAll('.layer')].map(el => ({ el, depth: +el.dataset.depth || 0 }));
+  let mx = 0, my = 0, tx = 0, ty = 0, raf = 0;
+  const render = () => {
+    raf = 0; tx += (mx - tx) * .08; ty += (my - ty) * .08;
+    const sc = Math.min(scrollY, 900), narrow = innerWidth <= 900;
+    layers.forEach(({ el, depth }) => {
+      const x = narrow ? 0 : tx * depth * 28, y = sc * depth * .28 + (narrow ? 0 : ty * depth * 16);
+      el.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${1 + depth * .04})`;
+    });
+    if (Math.abs(mx - tx) > .002 || Math.abs(my - ty) > .002) raf = requestAnimationFrame(render);
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(render); };
+  addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; kick(); }, { passive: true });
+  addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick); kick();
+})();

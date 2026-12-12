@@ -38,11 +38,11 @@
 </header>
 
 <main id="main">
-<section class="hero" id="top" aria-labelledby="hero-title">
-  <div class="fallback" aria-hidden="true"></div>
-  <canvas id="field" aria-hidden="true"></canvas>
+<section class="hero hero-photo" id="top" aria-labelledby="hero-title">
+  <div class="layer layer-bg" data-depth="0.15" style="background-image:url(assets/hero-bg.jpg)" role="img" aria-label="A red barn and silo on a Minnesota turkey farm at golden hour"></div>
+  <div class="layer layer-mid" data-depth="0.45" style="background-image:url(assets/hero-crew.png)" aria-hidden="true"></div>
+  <div class="layer layer-fg" data-depth="0.9" style="background-image:url(assets/hero-corn.png)" aria-hidden="true"></div>
   <div class="veil" aria-hidden="true"></div>
-  <div class="sky" aria-hidden="true"></div>
   <div class="wrap">
     <div>
       <span class="pill"><span class="dot"></span><span data-i18n="hero.pill">Willmar, MN · 10+ years · Hablamos español</span></span>
@@ -68,7 +68,6 @@
       </a>
     </div>
   </div>
-  <button type="button" class="motion-btn" id="motionBtn" aria-pressed="false"><span aria-hidden="true">❚❚</span><span data-i18n="a11y.pause">Pause animation</span></button>
 </section>
 
 <div class="page">
@@ -211,6 +210,5 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script src="assets/site.js"></script>
-<script type="module" src="assets/field.js"></script>
 </body>
 </html>

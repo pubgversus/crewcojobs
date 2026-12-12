@@ -270,3 +270,14 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
 .q-google p{color:rgba(255,255,255,.85);margin:0}
 .q-google .btn{margin-top:auto;color:#fff;border-color:rgba(255,255,255,.5)}
 .q-google:hover .btn{background:#fff;color:var(--primary)}
+
+/* ---------- Layered photo hero (parallax) ---------- */
+.hero.hero-photo{background:#0e1a12}
+.hero-photo .layer{position:absolute;inset:-6% -4%;width:108%;height:112%;background-size:cover;background-position:center 60%;will-change:transform;pointer-events:none}
+.hero-photo .layer-bg{z-index:1}
+.hero-photo .layer-mid{z-index:2}
+.hero-photo .layer-fg{z-index:3}
+.hero-photo .veil{z-index:4;background:linear-gradient(90deg,rgba(8,14,10,.78) 0%,rgba(8,14,10,.45) 42%,rgba(8,14,10,.06) 68%,transparent 100%)}
+.hero-photo .wrap{z-index:5}
+@media (max-width:900px){ .hero-photo .veil{background:linear-gradient(180deg,rgba(8,14,10,.8) 0%,rgba(8,14,10,.5) 55%,rgba(8,14,10,.2) 100%)} .hero-photo .layer{background-position:62% 60%} }
+@media (prefers-reduced-motion:reduce){ .hero-photo .layer{transform:none!important} }
