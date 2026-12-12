@@ -1,4 +1,4 @@
-document.addEventListener('visibilitychange', () => { if (document.hidden) running = false; else if (!reduce && (!btn || btn.getAttribute('aria-pressed') !== 'true')) { running = true; kick(); } });/* 3D farm scene behind the heroes (game-look pass): atmospheric Sky with sun + environment
+/* 3D farm scene behind the heroes (game-look pass): atmospheric Sky with sun + environment
    lighting (PMREM), bump-mapped canvas textures, soft shadows, foreground grass, corn rows,
    barn + silo, lattice windmill, tractor pulling a cultivator with dust, birds, drifting clouds,
    and MSAA anti-aliasing. Primitives only, no
@@ -235,5 +235,5 @@ if (renderer) {
     btn.addEventListener('click', () => { running = !running; setBtn(); kick(); });
     setBtn();
   }
-  document.addEventListener('visibilitychange', () => { if (document.hidden) running = false; else if (!reduce && (!btn || btn.getAttribute('aria-pressed') !== 'true')) { running = true; last = performance.now(); requestAnimationFrame(frame); } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) running = false; else if (!reduce && (!btn || btn.getAttribute('aria-pressed') !== 'true')) { running = true; kick(); } });
 }

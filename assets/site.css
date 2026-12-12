@@ -164,8 +164,6 @@ html[lang="es"] .m.now b::after{content:" · HOY"}
 /* ---------- Area map ---------- */
 .area{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center}
 .map{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:10px}
-.map svg{width:100%;height:auto;display:block}
-.map .town{font:600 11px var(--fb);fill:var(--ink)} .map .hub{font:800 13px var(--fh);fill:var(--primary)} .map .note{font:500 11px var(--fb);fill:var(--muted)}
 .towns{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .towns span{font-size:.85rem;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
 @media (max-width:900px){ .area{grid-template-columns:1fr} }
@@ -257,3 +255,18 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
   .tile:hover,.door:hover{transform:none}
   .page{box-shadow:none;border-radius:20px 20px 0 0}
 }
+
+/* ---------- Real map ---------- */
+.map{padding:0;height:440px;min-height:320px}
+.map .leaflet-container{height:100%;border-radius:var(--radius);font-family:var(--fb)}
+.map .town-label{background:transparent;border:0;box-shadow:none;font:600 12px var(--fb);color:var(--ink);text-shadow:0 0 3px #fff,0 0 3px #fff;white-space:nowrap}
+.map .hub-label{font:800 14px var(--fh);color:var(--primary)}
+.leaflet-control-attribution{font-size:10px!important}
+@media (max-width:900px){ .map{height:360px} }
+/* ---------- Google rating card ---------- */
+.q-google{text-decoration:none;align-items:flex-start;background:var(--primary);color:#fff;border:0}
+.q-google .g-score{font-family:var(--fh);font-weight:900;font-size:3rem;line-height:1;display:flex;align-items:baseline;gap:10px}
+.q-google .g-score .stars{font-size:1.1rem;color:var(--soft)}
+.q-google p{color:rgba(255,255,255,.85);margin:0}
+.q-google .btn{margin-top:auto;color:#fff;border-color:rgba(255,255,255,.5)}
+.q-google:hover .btn{background:#fff;color:var(--primary)}

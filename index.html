@@ -13,6 +13,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <meta name="theme-color" content="#1F4D3A">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -46,7 +47,7 @@
     <div>
       <span class="pill"><span class="dot"></span><span data-i18n="hero.pill">Willmar, MN · 10+ years · Hablamos español</span></span>
       <h1 id="hero-title" data-i18n-html="hero.title">Whatever we do, we work at it with <span class="hl">all our heart.</span></h1>
-      <p class="lead" data-i18n="hero.lead">Hardworking crews for turkey barns, beet harvest, detasseling, barn clean-outs, restaurant deep cleans and moving days across west-central Minnesota. Tell us what you need and when. We bring the crew.</p>
+      <p class="lead" data-i18n="hero.lead">Hardworking crews for turkey barns, beet harvest, detasseling, barn clean-outs, hotel housekeeping, apartment cleaning and moving days across west-central Minnesota. Tell us what you need and when. We bring the crew.</p>
       <div class="quick">
         <a class="ph" href="tel:+13202623510"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.8.3 1.7.5 2.6.7a2 2 0 0 1 1.7 2z"/></svg>(320) 262-3510</a>
         <span style="opacity:.75" data-i18n="hero.or">call or text · 7 days a week</span>
@@ -72,6 +73,42 @@
 
 <div class="page">
 
+<section style="padding-top:0" aria-label="Key numbers">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><div class="n">10<i>+</i></div><p data-i18n="st.1">years serving west-central Minnesota</p></div>
+      <div class="stat"><div class="n"><i>&lt;</i>1</div><p data-i18n="st.2">business day to hear back from us</p></div>
+      <div class="stat"><div class="n">Hours<i>.</i></div><p data-i18n="st.3">not days, to get a crew out to you</p></div>
+      <div class="stat"><div class="n">2</div><p data-i18n="st.4">languages, one phone number. English &amp; español</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="area" aria-labelledby="area-title" style="padding-top:0">
+  <div class="wrap area">
+    <div>
+      <div class="eyebrow" data-i18n="ar.eyebrow">Where we go</div>
+      <h2 id="area-title" data-i18n="ar.title">Based in Willmar. Working across west-central Minnesota.</h2>
+      <p class="sub" data-i18n="ar.sub">Our crews drive out every day, as far as Marshall, Alexandria and St. Cloud. If your job is farther, ask. For the right work we travel.</p>
+      <div class="towns"><span>Willmar</span><span>Spicer</span><span>New London</span><span>Atwater</span><span>Litchfield</span><span>Paynesville</span><span>Benson</span><span>Olivia</span><span>Montevideo</span><span>Hutchinson</span><span>Glenwood</span><span>Morris</span><span>Sauk Centre</span><span>Alexandria</span><span>St. Cloud</span><span>Redwood Falls</span><span>Granite Falls</span><span>Marshall</span></div>
+      <p style="margin-top:22px;color:var(--muted)" data-i18n="ar.addr">1300 US Highway 12, Willmar, MN 56201</p>
+    </div>
+    <div class="map" id="map" role="img" aria-label="Map of the Crew Company service area around Willmar, Minnesota"></div>
+  </div>
+</section>
+
+<section aria-labelledby="rev-title">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="rv.eyebrow">What clients say</div>
+    <h2 id="rev-title" data-i18n="rv.title">Trusted since the beginning.</h2>
+    <p class="sub" data-i18n="rv.sub">Long-standing relationships with farms and businesses who have used us for years.</p>
+    <div class="quotes">
+      <div class="q"><div class="stars" aria-hidden="true">★★★★★</div><blockquote>“Great owners &amp; staff! Highly recommend them!”</blockquote><cite><b>Jenna Vikse</b><span data-i18n="rv.src">Google review</span></cite></div>
+      <div class="q"><div class="stars" aria-hidden="true">★★★★★</div><blockquote>“Wonderful considerate staff”</blockquote><cite><b>Maury Erickson</b><span data-i18n="rv.src">Google review</span></cite></div>
+      <a class="q q-google" href="https://www.google.com/maps/search/Crew+Company+LLC+Willmar+MN" target="_blank" rel="noopener"><div class="g-score">4.5<span class="stars" aria-hidden="true">★★★★★</span></div><p data-i18n="rv.g">rated on Google by the people we've worked for</p><span class="btn btn-ghost btn-sm" data-i18n="rv.more">Read all reviews on Google</span></a>
+    </div>
+  </div>
+</section>
 
 <section class="season" aria-labelledby="season-title">
   <div class="wrap">
@@ -81,17 +118,6 @@
     </div>
     <div class="months" id="months" role="list"></div>
     <p class="allyear" data-i18n="season.allyear">All year: turkey barn caretaking, residential &amp; commercial cleaning, handyman and general labor.</p>
-  </div>
-</section>
-
-<section style="padding-top:0" aria-label="Key numbers">
-  <div class="wrap">
-    <div class="stats">
-      <div class="stat"><div class="n">10<i>+</i></div><p data-i18n="st.1">years serving west-central Minnesota</p></div>
-      <div class="stat"><div class="n"><i>&lt;</i>1</div><p data-i18n="st.2">business day to hear back from us</p></div>
-      <div class="stat"><div class="n">Hours<i>.</i></div><p data-i18n="st.3">not days, to get a crew out to you</p></div>
-      <div class="stat"><div class="n">2</div><p data-i18n="st.4">languages, one phone number. English &amp; español</p></div>
-    </div>
   </div>
 </section>
 
@@ -115,7 +141,7 @@
       <div class="tile w3">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M14 8l6-6M9 15l-6 6M14 4l6 6-9 9-6-6z"/></svg></div>
         <h3 data-i18n="s3.t">Residential &amp; commercial cleaning</h3>
-        <p data-i18n="s3.d">Homes, offices and restaurants: kitchen degreasing, floor care, carpet shampoo, restrooms, lobbies and back of house.</p>
+        <p data-i18n="s3.d">Homes, offices, hotel housekeeping and apartment turnovers: floor care, carpet shampoo, kitchens, restrooms, lobbies and common areas.</p>
       </div>
       <div class="tile w2">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
@@ -149,47 +175,11 @@
   <div class="wrap">
     <span class="tbc" title="Confirm with owner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span data-i18n="t.1">Insured</span></span>
     <span class="tbc" title="Confirm with owner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span data-i18n="t.2">Workers' comp</span></span>
-    <span class="tbc" title="Confirm with owner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span data-i18n="t.3">W-2 crews, E-Verify</span></span>
+    <span class="tbc" title="Confirm with owner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span data-i18n="t.3">W-2 crews</span></span>
     <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span data-i18n="t.4">Biosecurity-aware on livestock sites</span></span>
     <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span data-i18n="t.5">Bilingual crew leads</span></span>
   </div>
 </div>
-
-<section aria-labelledby="rev-title">
-  <div class="wrap">
-    <div class="eyebrow" data-i18n="rv.eyebrow">What clients say</div>
-    <h2 id="rev-title" data-i18n="rv.title">Trusted since the beginning.</h2>
-    <p class="sub" data-i18n="rv.sub">Long-standing relationships with farms and businesses who have used us for years.</p>
-    <div class="quotes">
-      <div class="q"><span class="sample" data-i18n="rv.sample">Sample · replace with real review</span><div class="stars" aria-hidden="true">★★★★★</div><blockquote data-i18n="rv.q1">"Called Tuesday afternoon, had six people in the barn Wednesday morning. They've handled every load-out since."</blockquote><cite><b data-i18n="rv.n1">Turkey grower</b><span data-i18n="rv.c1">Kandiyohi County</span></cite></div>
-      <div class="q"><span class="sample" data-i18n="rv.sample">Sample · replace with real review</span><div class="stars" aria-hidden="true">★★★★★</div><blockquote data-i18n="rv.q2">"Same crew every beet harvest for four years. They know the fields better than some of my own guys."</blockquote><cite><b data-i18n="rv.n2">Sugar beet farm</b><span data-i18n="rv.c2">Renville County</span></cite></div>
-      <div class="q"><span class="sample" data-i18n="rv.sample">Sample · replace with real review</span><div class="stars" aria-hidden="true">★★★★★</div><blockquote data-i18n="rv.q3">"Our kitchen deep clean before the health inspection was spotless. Fast, respectful, fair price."</blockquote><cite><b data-i18n="rv.n3">Restaurant owner</b><span data-i18n="rv.c3">Willmar</span></cite></div>
-    </div>
-  </div>
-</section>
-
-<section id="area" aria-labelledby="area-title" style="padding-top:0">
-  <div class="wrap area">
-    <div>
-      <div class="eyebrow" data-i18n="ar.eyebrow">Where we go</div>
-      <h2 id="area-title" data-i18n="ar.title">Based in Willmar. Working across west-central Minnesota.</h2>
-      <p class="sub" data-i18n="ar.sub">Our crews drive out every day, as far as Marshall, Alexandria and St. Cloud. If your job is farther, ask. For the right work we travel.</p>
-      <div class="towns"><span>Willmar</span><span>Spicer</span><span>New London</span><span>Atwater</span><span>Litchfield</span><span>Paynesville</span><span>Benson</span><span>Olivia</span><span>Montevideo</span><span>Hutchinson</span><span>Glenwood</span><span>Morris</span><span>Sauk Centre</span><span>Alexandria</span><span>St. Cloud</span><span>Redwood Falls</span><span>Granite Falls</span><span>Marshall</span></div>
-      <p style="margin-top:22px;color:var(--muted)" data-i18n="ar.addr">1300 US Highway 12, Willmar, MN 56201</p>
-    </div>
-    <div class="map">
-      <svg viewBox="0 0 420 360" role="img" aria-label="Map of the service area around Willmar, Minnesota">
-        <defs><radialGradient id="rg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="var(--accent)" stop-opacity=".22"/><stop offset="1" stop-color="var(--accent)" stop-opacity=".04"/></radialGradient></defs>
-        <circle cx="210" cy="190" r="162" fill="url(#rg)" stroke="var(--accent)" stroke-dasharray="4 6" stroke-width="1.5"/>
-        <circle cx="210" cy="190" r="90" fill="none" stroke="var(--accent)" stroke-opacity=".5" stroke-dasharray="3 5"/>
-        <g id="towns"></g>
-        <circle cx="210" cy="190" r="9" fill="var(--accent)"/><circle cx="210" cy="190" r="16" fill="none" stroke="var(--accent)" stroke-width="2" opacity=".5"/>
-        <text class="hub" x="222" y="186">Willmar</text>
-        <text x="12" y="350" class="note" data-i18n="ar.radius">About 90 miles out, Marshall to Alexandria. Farther on request.</text>
-      </svg>
-    </div>
-  </div>
-</section>
 
 <section class="faq" id="faq" aria-labelledby="faq-title" style="padding-top:0">
   <div class="wrap" style="max-width:860px">
@@ -219,6 +209,7 @@
   </div>
 </footer>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script src="assets/site.js"></script>
 <script type="module" src="assets/field.js"></script>
 </body>
