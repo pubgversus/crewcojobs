@@ -37,9 +37,10 @@
 </header>
 
 <main id="main">
-<section class="subhero" aria-labelledby="page-title">
-  <div class="fallback" aria-hidden="true"></div>
-  <canvas id="field" data-view="hire" aria-hidden="true"></canvas>
+<section class="subhero subhero-photo" aria-labelledby="page-title">
+  <div class="layer layer-bg" data-depth="0.15" style="background-image:url(assets/barn-bg.jpg)" role="img" aria-label="A Crew Company crew cleaning out a barn with a skid steer"></div>
+  <div class="layer layer-mid" data-depth="0.45" style="background-image:url(assets/barn-mid.png)" aria-hidden="true"></div>
+  <div class="layer layer-fg" data-depth="0.9" style="background-image:url(assets/barn-fg.png)" aria-hidden="true"></div>
   <div class="veil" aria-hidden="true"></div>
   <div class="wrap">
     <div class="eyebrow" data-i18n="hp.eyebrow">Hire a crew</div>
@@ -125,6 +126,6 @@
 </footer>
 
 <script src="assets/site.js"></script>
-<script type="module" src="assets/field.js"></script>
+<script src="assets/scenes.js"></script>
 </body>
 </html>

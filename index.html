@@ -40,8 +40,8 @@
 <main id="main">
 <section class="hero hero-photo" id="top" aria-labelledby="hero-title">
   <div class="layer layer-bg" data-depth="0.15" style="background-image:url(assets/hero-bg.jpg)" role="img" aria-label="A red barn and silo on a Minnesota turkey farm at golden hour"></div>
-  <div class="layer layer-mid" data-depth="0.45" style="background-image:url(assets/hero-crew.png)" aria-hidden="true"></div>
-  <div class="layer layer-fg" data-depth="0.9" style="background-image:url(assets/hero-corn.png)" aria-hidden="true"></div>
+  <div class="layer layer-mid" data-depth="0.45" style="background-image:url(assets/hero-mid.png)" aria-hidden="true"></div>
+  <div class="layer layer-fg" data-depth="0.9" style="background-image:url(assets/hero-fg.png)" aria-hidden="true"></div>
   <div class="veil" aria-hidden="true"></div>
   <div class="wrap">
     <div>
@@ -120,28 +120,60 @@
   </div>
 </section>
 
-<section id="services" aria-labelledby="svc-title" style="padding-top:0">
+<section id="services" aria-labelledby="svc-title" class="scenes-intro">
   <div class="wrap">
     <div class="eyebrow" data-i18n="svc.eyebrow">What we do</div>
     <h2 id="svc-title" data-i18n-html="svc.title">The dirty, heavy, urgent jobs. <span style="color:var(--accent)">Done.</span></h2>
     <p class="sub" data-i18n="svc.sub">Crews sized to the job, from two people for a day to a full harvest team for the season.</p>
+  </div>
+</section>
+
+<section class="scenes" aria-label="Our crews at work" style="padding:0">
+  <div class="scene" data-scene="turkey">
+    <div class="scene-sticky">
+      <div class="layer layer-bg" data-depth="0.15" style="background-image:url(assets/turkey-bg.jpg)"></div>
+      <div class="layer layer-mid" data-depth="0.45" style="background-image:url(assets/turkey-mid.png)"></div>
+      <div class="layer layer-fg" data-depth="0.9" style="background-image:url(assets/turkey-fg.png)"></div>
+      <div class="shade" aria-hidden="true"></div>
+      <div class="scene-num" aria-hidden="true">01</div>
+      <div class="scene-card"><span class="k" data-i18n="sc.turkey.k">Farm & livestock</span><h3 data-i18n="sc.turkey.t">Turkey barns, every day of the year.</h3><p data-i18n="sc.turkey.d">Chores, stuffing, loading, moving birds, mortality removal. Our crews know barns, biosecurity and how to move through a flock without stressing it.</p><a class="btn btn-primary btn-sm" href="hire.html" data-i18n="sc.cta">Request this crew</a></div>
+    </div>
+  </div>
+  <div class="scene" data-scene="beets">
+    <div class="scene-sticky">
+      <div class="layer layer-bg" data-depth="0.15" style="background-image:url(assets/beets-bg.jpg)"></div>
+      <div class="layer layer-mid" data-depth="0.45" style="background-image:url(assets/beets-mid.png)"></div>
+      <div class="layer layer-fg" data-depth="0.9" style="background-image:url(assets/beets-fg.png)"></div>
+      <div class="shade" aria-hidden="true"></div>
+      <div class="scene-num" aria-hidden="true">02</div>
+      <div class="scene-card"><span class="k" data-i18n="sc.beets.k">Harvest crews</span><h3 data-i18n="sc.beets.t">Beet harvest, detasseling, rock picking.</h3><p data-i18n="sc.beets.d">Seasonal teams sized to your acres. Book the dates ahead and the same crew shows up at the same gate every morning.</p><a class="btn btn-primary btn-sm" href="hire.html" data-i18n="sc.cta">Request this crew</a></div>
+    </div>
+  </div>
+  <div class="scene" data-scene="hotel">
+    <div class="scene-sticky">
+      <div class="layer layer-bg" data-depth="0.15" style="background-image:url(assets/hotel-bg.jpg)"></div>
+      <div class="layer layer-mid" data-depth="0.45" style="background-image:url(assets/hotel-mid.png)"></div>
+      <div class="layer layer-fg" data-depth="0.9" style="background-image:url(assets/hotel-fg.png)"></div>
+      <div class="shade" aria-hidden="true"></div>
+      <div class="scene-num" aria-hidden="true">03</div>
+      <div class="scene-card"><span class="k" data-i18n="sc.hotel.k">Hotel & apartment cleaning</span><h3 data-i18n="sc.hotel.t">Rooms turned, units ready, on time.</h3><p data-i18n="sc.hotel.d">Hotel housekeeping, apartment turnovers, offices and homes: beds, floors, kitchens, restrooms and common areas, done to a checklist.</p><a class="btn btn-primary btn-sm" href="hire.html" data-i18n="sc.cta">Request this crew</a></div>
+    </div>
+  </div>
+  <div class="scene" data-scene="barn">
+    <div class="scene-sticky">
+      <div class="layer layer-bg" data-depth="0.15" style="background-image:url(assets/barn-bg.jpg)"></div>
+      <div class="layer layer-mid" data-depth="0.45" style="background-image:url(assets/barn-mid.png)"></div>
+      <div class="layer layer-fg" data-depth="0.9" style="background-image:url(assets/barn-fg.png)"></div>
+      <div class="shade" aria-hidden="true"></div>
+      <div class="scene-num" aria-hidden="true">04</div>
+      <div class="scene-card"><span class="k" data-i18n="sc.barn.k">Barn clean-outs</span><h3 data-i18n="sc.barn.t">Between flocks, we clear it out.</h3><p data-i18n="sc.barn.d">Manure and litter removal, deep clean-outs, hay and bedding cleanup, so the barn is ready for the next flock on schedule.</p><a class="btn btn-primary btn-sm" href="hire.html" data-i18n="sc.cta">Request this crew</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="scenes-more" aria-label="More services">
+  <div class="wrap">
     <div class="bento">
-      <div class="tile big">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-6 7 6v12M9 21v-6h6v6"/></svg></div>
-        <h3 data-i18n="s1.t">Farm, field &amp; livestock crews</h3>
-        <p data-i18n="s1.d">Our specialty. Turkey caretaking (chores, stuffing, loading, moving, mortality removal), pig loading, rock picking, corn detasseling, vegetable and sugar beet harvest, weeding.</p>
-        <div class="tags"><span data-i18n="s1.a">Turkey barns</span><span data-i18n="s1.b">Beet harvest</span><span data-i18n="s1.c">Detasseling</span><span data-i18n="s1.e">Rock picking</span><span data-i18n="s1.f">Pig loading</span></div>
-      </div>
-      <div class="tile w3">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-5v12L3 14v-3zM11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></div>
-        <h3 data-i18n="s2.t">Barn clean-outs</h3>
-        <p data-i18n="s2.d">Manure removal, deep barn clean-outs between flocks, hay and bedding cleanup, general barn maintenance.</p>
-      </div>
-      <div class="tile w3">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M14 8l6-6M9 15l-6 6M14 4l6 6-9 9-6-6z"/></svg></div>
-        <h3 data-i18n="s3.t">Residential &amp; commercial cleaning</h3>
-        <p data-i18n="s3.d">Homes, offices, hotel housekeeping and apartment turnovers: floor care, carpet shampoo, kitchens, restrooms, lobbies and common areas.</p>
-      </div>
       <div class="tile w2">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
         <h3 data-i18n="s4.t">Handyman &amp; general labor</h3>
@@ -210,5 +242,6 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script src="assets/site.js"></script>
+<script src="assets/scenes.js"></script>
 </body>
 </html>
