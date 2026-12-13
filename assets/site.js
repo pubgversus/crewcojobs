@@ -55,6 +55,7 @@ en:{
  "fq.5q":"¿Hablan español?","fq.5a":"Sí. Nuestros líderes de cuadrilla hablan español y todo el sitio está disponible en español con el botón ES.",
  "ft.tag":"Reliable crews for farms, businesses and homes across west-central Minnesota for over 10 years.","ft.contact":"Contact","ft.text":"Text us","ft.svc":"Services","ft.links":"Company","ft.eoe":"Equal opportunity employer · No soliciting · Accessibility: WCAG 2.2 AA",
  "sc.cta":"Request this crew",
+ "sc.handy.k":"Handyman & general labor","sc.handy.t":"Moving days, yard work, the odd jobs.","sc.handy.d":"Light construction help, moving assistance, property maintenance, weeding and yard cleanup. Two hands or ten, for an afternoon or a week.",
  "sc.turkey.k":"Farm & livestock","sc.turkey.t":"Turkey barns, every day of the year.","sc.turkey.d":"Chores, stuffing, loading, moving birds, mortality removal. Our crews know barns, biosecurity and how to move through a flock without stressing it.",
  "sc.beets.k":"Harvest crews","sc.beets.t":"Beet harvest, detasseling, rock picking.","sc.beets.d":"Seasonal teams sized to your acres. Book the dates ahead and the same crew shows up at the same gate every morning.",
  "sc.hotel.k":"Hotel & apartment cleaning","sc.hotel.t":"Rooms turned, units ready, on time.","sc.hotel.d":"Hotel housekeeping, apartment turnovers, offices and homes: beds, floors, kitchens, restrooms and common areas, done to a checklist.",
@@ -120,6 +121,7 @@ es:{
  "fq.5q":"Do you speak English?","fq.5a":"Yes. Our crew leads speak English and the whole site is available in English with the EN button.",
  "ft.tag":"Cuadrillas confiables para granjas, negocios y hogares en el centro-oeste de Minnesota desde hace más de 10 años.","ft.contact":"Contacto","ft.text":"Mándanos texto","ft.svc":"Servicios","ft.links":"Empresa","ft.eoe":"Empleador con igualdad de oportunidades · No se aceptan vendedores · Accesibilidad: WCAG 2.2 AA",
  "sc.cta":"Pedir esta cuadrilla",
+ "sc.handy.k":"Mantenimiento y labor general","sc.handy.t":"Mudanzas, jardín y los trabajos sueltos.","sc.handy.d":"Ayuda en construcción ligera, mudanzas, mantenimiento de propiedades, deshierbe y limpieza de jardín. Dos manos o diez, por una tarde o una semana.",
  "sc.turkey.k":"Granja y ganado","sc.turkey.t":"Granjas de pavos, todos los días del año.","sc.turkey.d":"Quehaceres, llenado, carga, traslado de aves, retiro de mortalidad. Nuestras cuadrillas conocen los graneros, la bioseguridad y cómo moverse entre la parvada sin estresarla.",
  "sc.beets.k":"Cuadrillas de cosecha","sc.beets.t":"Cosecha de betabel, despanoje, recoger piedras.","sc.beets.d":"Equipos de temporada del tamaño de tus acres. Reserva las fechas y la misma cuadrilla llega a la misma puerta cada mañana.",
  "sc.hotel.k":"Limpieza de hoteles y apartamentos","sc.hotel.t":"Cuartos listos, unidades listas, a tiempo.","sc.hotel.d":"Limpieza de hoteles, entregas de apartamentos, oficinas y casas: camas, pisos, cocinas, baños y áreas comunes, con lista de verificación.",
@@ -234,7 +236,7 @@ applyLang();
 
 /* ---------- Layered photo hero: parallax on scroll + mouse ---------- */
 (() => {
-  const hero = $('.hero-photo'); if (!hero) return;
+  const hero = $('.hero-photo, .subhero-photo'); if (!hero) return;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches; if (reduceMotion) return;
   const layers = [...hero.querySelectorAll('.layer')].map(el => ({ el, depth: +el.dataset.depth || 0 }));
   let mx = 0, my = 0, tx = 0, ty = 0, raf = 0;
