@@ -10,7 +10,7 @@ $resp = Invoke-RestMethod -Uri $uri -Method Post -ContentType "application/json;
 $i = 0
 foreach ($cand in $resp.candidates) { foreach ($p in $cand.content.parts) {
   if ($p.inlineData) {
-    $ext = if ($p.inlineData.mimeType -eq "image/png") { "png" } else { "jpg" }
+    $ext = switch ($p.inlineData.mimeType) { "image/png" { "png" } "image/svg+xml" { "svg" } "image/webp" { "webp" } default { "jpg" } }
     $path = "${OutPrefix}_$i.$ext"
     [IO.File]::WriteAllBytes($path, [Convert]::FromBase64String($p.inlineData.data))
     Write-Host "wrote $path ($([math]::Round((Get-Item $path).Length/1KB)) KB)"; $i++
