@@ -332,3 +332,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
   .pic-layers{aspect-ratio:16/11}
 }
 @media (prefers-reduced-motion:reduce){ .pic-layers .layer{transform:none!important} }
+
+/* ---------- Static service-area map ---------- */
+.map.map-static{height:auto;padding:14px;background:var(--card)}
+.map-static svg{width:100%;height:auto;display:block}
+.map-static .mtown{font:600 13px var(--fb);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.map-static .mhub{font:800 15px var(--fh);fill:var(--accent);paint-order:stroke;stroke:#fff;stroke-width:3px}
+.map-static .mref{font:500 11px var(--fb);fill:#7a847c;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.map-static .mnote{font:500 12px var(--fb);fill:var(--muted)}

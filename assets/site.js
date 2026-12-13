@@ -207,23 +207,7 @@ applyLang();
   }
 })();
 
-/* ---------- Service-area map (Leaflet + CARTO tiles) ---------- */
-(() => {
-  const el = $('#map'); if (!el || !window.L) return;
-  const hub = [45.1219, -95.0433];
-  const towns = [["Spicer",45.2330,-94.9400],["New London",45.3011,-94.9442],["Atwater",45.1388,-94.7780],["Litchfield",45.1272,-94.5280],["Paynesville",45.3805,-94.7119],["Benson",45.3150,-95.6000],["Olivia",44.7763,-94.9897],["Montevideo",44.9486,-95.7236],["Hutchinson",44.8877,-94.3697],["Glenwood",45.6500,-95.3897],["Morris",45.5861,-95.9139],["Sauk Centre",45.7375,-94.9522],["Alexandria",45.8852,-95.3775],["St. Cloud",45.5579,-94.1632],["Redwood Falls",44.5394,-95.1169],["Marshall",44.4469,-95.7881],["Granite Falls",44.8097,-95.5456],["Glencoe",44.7691,-94.1516],["Fergus Falls",46.2830,-96.0776]];
-  const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#E85D1F';
-  const primary = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim() || '#1F4D3A';
-  const map = L.map(el, { scrollWheelZoom: false, zoomControl: true, attributionControl: true }).setView(hub, 8);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
-  const ring = L.circle(hub, { radius: 145000, color: accent, weight: 2, dashArray: '6 8', fillColor: accent, fillOpacity: .08 }).addTo(map);
-  L.circle(hub, { radius: 80000, color: accent, weight: 1, dashArray: '3 6', fill: false, opacity: .6 }).addTo(map);
-  towns.forEach(([name, lat, lng]) => { L.circleMarker([lat, lng], { radius: 5, color: '#fff', weight: 2, fillColor: primary, fillOpacity: 1 }).addTo(map).bindTooltip(name, { permanent: true, direction: 'right', offset: [6, 0], className: 'town-label' }); });
-  L.circleMarker(hub, { radius: 9, color: '#fff', weight: 3, fillColor: accent, fillOpacity: 1 }).addTo(map).bindTooltip('Willmar', { permanent: true, direction: 'right', offset: [8, 0], className: 'town-label hub-label' });
-  map.fitBounds(ring.getBounds().pad(.04));
-  window.fieldMapResize = () => map.invalidateSize();
-  addEventListener('resize', () => map.invalidateSize());
-})();
+
 
 /* ---------- Mobile menu ---------- */
 (() => {
