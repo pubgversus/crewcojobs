@@ -3,7 +3,7 @@
 # Usage: powershell -ExecutionPolicy Bypass -File tools/nb3.ps1 -Request req.json -OutPrefix out/scene
 param([Parameter(Mandatory=$true)][string]$Request, [Parameter(Mandatory=$true)][string]$OutPrefix)
 $root = Split-Path -Parent $PSScriptRoot
-$key = (Get-Content -Raw (Join-Path $root ".secrets\google-ai-studio.key")).Trim()
+$keyFile = Join-Path $env:USERPROFILE ".claude\secrets\google-ai-studio.key"; if (-not (Test-Path $keyFile)) { $keyFile = Join-Path $root ".secrets\google-ai-studio.key" }; $key = (Get-Content -Raw $keyFile).Trim()
 $body = Get-Content -Raw $Request
 $uri = "https://generativelanguage.googleapis.com/v1beta/models/gemini-nano-banana-3:generateContent"
 $resp = Invoke-RestMethod -Uri $uri -Method Post -ContentType "application/json; charset=utf-8" -Headers @{ "x-goog-api-key" = $key } -Body ([Text.Encoding]::UTF8.GetBytes($body)) -TimeoutSec 600

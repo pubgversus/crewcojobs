@@ -2,7 +2,7 @@
 # Usage: powershell -ExecutionPolicy Bypass -File tools/split-layers.ps1 -Image .secrets/gen/v2-hero_0.jpg -Prompt "..." -OutPrefix .secrets/gen/L-hero
 param([Parameter(Mandatory=$true)][string]$Image, [Parameter(Mandatory=$true)][string]$Prompt, [Parameter(Mandatory=$true)][string]$OutPrefix)
 $root = Split-Path -Parent $PSScriptRoot
-$key = (Get-Content -Raw (Join-Path $root ".secrets\google-ai-studio.key")).Trim()
+$keyFile = Join-Path $env:USERPROFILE ".claude\secrets\google-ai-studio.key"; if (-not (Test-Path $keyFile)) { $keyFile = Join-Path $root ".secrets\google-ai-studio.key" }; $key = (Get-Content -Raw $keyFile).Trim()
 $mime = if ($Image -match '\.png$') { "image/png" } else { "image/jpeg" }
 $b64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes($Image))
 $req = @{ contents = @(@{ parts = @(@{ inlineData = @{ mimeType = $mime; data = $b64 } }, @{ text = $Prompt }) });
